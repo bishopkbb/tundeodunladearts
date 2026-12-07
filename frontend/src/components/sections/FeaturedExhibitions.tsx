@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useEffect } from 'react';
+import { createPortal } from 'react-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import Link from 'next/link';
 import EventCover from '@/components/ui/EventCover';
@@ -31,6 +32,10 @@ const itemVariants = {
 
 export default function FeaturedExhibitions() {
   const [selectedExhibition, setSelectedExhibition] = useState<Exhibition | null>(null);
+  // The popup is rendered on <body>: this section has a backdrop blur, which would otherwise make
+  // `position: fixed` relative to the section (the popup would open far below the visible screen).
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => setMounted(true), []);
   // Upcoming events first, then the most recent past ones.
   const [exhibitions] = useState<Exhibition[]>(() => selectFeaturedEvents(4));
 
@@ -187,6 +192,7 @@ export default function FeaturedExhibitions() {
       </div>
 
       {/* Exhibition Detail Modal */}
+      {mounted && createPortal(
       <AnimatePresence>
         {selectedExhibition && (
           <motion.div
@@ -207,6 +213,7 @@ export default function FeaturedExhibitions() {
               <button
                 onClick={() => setSelectedExhibition(null)}
                 className="sticky top-2 xs:top-4 right-2 xs:right-4 ml-auto w-10 h-10 xs:w-12 xs:h-12 rounded-full bg-[#D4AF37] hover:bg-[#C17C2E] active:bg-[#8B4513] text-white transition-colors flex items-center justify-center z-10 shadow-lg touch-manipulation"
+                aria-label="Close"
               >
                 <svg className="w-4 h-4 xs:w-5 xs:h-5 sm:w-6 sm:h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
@@ -306,7 +313,9 @@ export default function FeaturedExhibitions() {
               </motion.div>
           </motion.div>
         )}
-      </AnimatePresence>
+      </AnimatePresence>,
+      document.body
+      )}
     </section>
   );
 }

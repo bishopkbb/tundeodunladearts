@@ -244,7 +244,7 @@ export default function Footer() {
               onClick={(e) => e.stopPropagation()}
             >
               <div 
-                className="bg-white rounded-xl sm:rounded-2xl shadow-2xl max-w-[95vw] sm:max-w-md w-full p-4 xs:p-6 sm:p-8 relative pointer-events-auto mx-2 sm:mx-0 touch-manipulation"
+                className="bg-white rounded-xl sm:rounded-2xl shadow-2xl max-w-[95vw] sm:max-w-md w-full max-h-[90vh] overflow-y-auto p-4 xs:p-6 sm:p-8 relative pointer-events-auto mx-2 sm:mx-0 touch-manipulation"
                 onClick={(e) => e.stopPropagation()}
               >
                 {/* Close Button */}

@@ -484,6 +484,7 @@ export default function ShopPage() {
                 <button
                   onClick={() => setSelectedArtwork(null)}
                   className="sticky top-2 xs:top-4 right-2 xs:right-4 ml-auto z-10 w-10 h-10 xs:w-12 xs:h-12 rounded-full bg-white/90 hover:bg-white active:bg-gray-100 text-[#3D2817] transition-colors flex items-center justify-center shadow-lg touch-manipulation"
+                  aria-label="Close"
                 >
                   <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />

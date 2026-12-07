@@ -357,7 +357,7 @@ export default function ArtCollections() {
               animate={{ scale: 1, opacity: 1 }}
               exit={{ scale: 0.9, opacity: 0 }}
               transition={{ type: 'spring', damping: 25, stiffness: 200 }}
-              className="relative w-full max-w-[95vw] xs:max-w-[90vw] sm:max-w-2xl md:max-w-3xl lg:max-w-4xl xl:max-w-5xl max-h-[95vh] sm:max-h-[90vh] bg-white rounded-xl sm:rounded-2xl overflow-hidden shadow-2xl flex flex-col"
+              className="relative w-full max-w-[95vw] xs:max-w-[90vw] sm:max-w-2xl md:max-w-3xl lg:max-w-4xl xl:max-w-5xl max-h-[95vh] sm:max-h-[90vh] bg-white rounded-xl sm:rounded-2xl overflow-hidden shadow-2xl flex flex-col [@media(max-height:480px)]:flex-row"
               onClick={(e) => e.stopPropagation()}
               onTouchStart={(e) => {
                 touchStart.current = { x: e.touches[0].clientX, y: e.touches[0].clientY };
@@ -411,7 +411,7 @@ export default function ArtCollections() {
               )}
 
               {/* Image Container - Scrollable */}
-              <div className="relative w-full flex-shrink-0 h-[40vh] xs:h-[45vh] sm:h-[50vh] md:h-[55vh] lg:h-[60vh] xl:h-[65vh] overflow-hidden bg-gradient-to-br from-[#F5EFE7] to-white">
+              <div className="relative w-full flex-shrink-0 h-[40vh] xs:h-[45vh] sm:h-[50vh] md:h-[55vh] lg:h-[60vh] xl:h-[65vh] overflow-hidden bg-gradient-to-br from-[#F5EFE7] to-white [@media(max-height:480px)]:h-auto [@media(max-height:480px)]:w-[45%]">
                 <SmartImage
                   src={selectedImage.src}
                   alt={`Art collection piece ${selectedImage.uniqueId || selectedImage.id}`}
@@ -426,7 +426,7 @@ export default function ArtCollections() {
               </div>
 
               {/* Inquiry Section - Scrollable */}
-              <div className="flex-shrink overflow-y-auto p-4 xs:p-5 sm:p-6 md:p-7 lg:p-8 bg-gradient-to-b from-white to-[#F5EFE7]">
+              <div className="flex-shrink [@media(max-height:480px)]:flex-1 [@media(max-height:480px)]:min-w-0 overflow-y-auto p-4 xs:p-5 sm:p-6 md:p-7 lg:p-8 bg-gradient-to-b from-white to-[#F5EFE7]">
                 {/* Unique Identifier Display */}
                 {selectedImage.uniqueId && (
                   <div className="mb-4 xs:mb-5 sm:mb-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 xs:gap-4 p-3 xs:p-4 bg-white/80 backdrop-blur-sm rounded-lg border-2 border-[#D4AF37]/50 shadow-md">
