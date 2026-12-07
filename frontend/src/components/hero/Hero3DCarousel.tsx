@@ -508,8 +508,10 @@ export default function Hero3DCarousel() {
           performance={{ min: 0.5 }} // Lower performance target for smoother frame rate
           className={`transition-opacity duration-300 w-full h-full ${selectedImage !== null ? 'opacity-30' : 'opacity-100'}`}
           style={{ 
-            pointerEvents: selectedImage !== null ? 'none' : 'auto', // taps must reach the frames so they can open the lightbox
-            // Phones: vertical swipes still scroll the page natively; a quick tap opens the artwork. Desktop: the canvas handles drags.
+            // Phones: the 3D scene is display-only. Touches pass straight through it to the page, so swiping
+            // anywhere on the hero scrolls normally and nothing can open or catch the gesture.
+            // Desktop: the canvas handles clicks and drags.
+            pointerEvents: selectedImage !== null || isMobile ? 'none' : 'auto',
             touchAction: isMobile ? 'pan-y' : 'none',
           }}
         >
@@ -526,7 +528,9 @@ export default function Hero3DCarousel() {
         <CarouselGroup 
           isPaused={selectedImage !== null} 
           hoverRef={hoverRef}
-          onFrameClick={setSelectedImage}
+          onFrameClick={(index) => {
+            if (!isMobile) setSelectedImage(index); // no tap-to-expand on phones
+          }}
           mobileScale={mobileScale} 
         />
         <OrbitControls
