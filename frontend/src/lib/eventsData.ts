@@ -22,6 +22,8 @@ export interface SiteEvent {
   cardCategory?: string;
   type: EventType;
   startDate: string; // YYYY-MM-DD
+  /** Shown instead of the formatted dates when only an approximate date is known (e.g. "August 2022"). */
+  dateLabel?: string;
   endDate?: string; // YYYY-MM-DD
   openingTime?: string;
   venue: string;
@@ -39,6 +41,9 @@ export interface SiteEvent {
   /** YouTube video id of a recording or livestream, shown with a lightweight player. */
   videoId?: string;
   videoUrl?: string;
+  /** Page about the event on another organisation's site; shown as a link, and hides "Plan Your Visit" (the event was not held at TOACC). */
+  sourceUrl?: string;
+  sourceLabel?: string;
 }
 
 const flyer = (key: keyof typeof eventImages) => ({
@@ -173,6 +178,53 @@ export const events: SiteEvent[] = [
     artworks: 0,
     ...flyer('woven-legacy-houston'),
     imageAlt: 'Flyer for Woven Legacy, an artists talk and exhibition with Prince Tunde Odunlade in conversation with Yemi Sholotan, Houston, Friday 17 June at 6:30 pm',
+  },
+
+  {
+    id: 13,
+    title: 'Tunde Odunlade Arts and Culture Exhibition 2024',
+    cardTitle: 'Annual Exhibition 2024',
+    artist: 'Various Artists',
+    category: 'Painting & Mixed Media',
+    type: 'exhibition',
+    startDate: '2024-11-23',
+    endDate: '2024-12-18',
+    venue: 'Tunde Odunlade Arts Gallery',
+    address: 'New Bodija, Ibadan',
+    location: 'Tunde Odunlade Arts Gallery, New Bodija, Ibadan',
+    description:
+      'The 2024 edition of TOACC’s annual exhibition brought together fifteen artists working in painting and mixed media.',
+    longDescription:
+      'The 2024 edition of TOACC’s annual exhibition brought together fifteen artists working in painting and mixed media. Curated by Tunde Odunlade, it gathered established and emerging voices to reflect on the world as they found it that year, from quiet studies of home and community to works that responded to events far beyond Ibadan.\n\nTogether they showed the range of contemporary practice that the Centre has championed since it opened in 2020.\n\nCurator: Prince Tunde Odunlade, Founder and CEO, Tunde Odunlade Arts & Culture Connexions.',
+    artworks: 15,
+    image: eventImages['annual-exhibition-2024'].src,
+    blurDataURL: eventImages['annual-exhibition-2024'].blurDataURL,
+    imageFit: 'cover' as const,
+    imageAlt: 'Prince Tunde Odunlade, curator of the 2024 annual exhibition, standing beside a batik tapestry',
+  },
+
+  {
+    id: 14,
+    title: '“Nature and Life” Group Art Exhibition',
+    cardTitle: 'Nature and Life',
+    artist: 'Curated by Mufu Onifade, Ara Studio',
+    category: 'Group Exhibition',
+    type: 'exhibition',
+    // TODO(confirm with Prince): Ara Studio gives only "August 2022", so the 1st is used as a placeholder day.
+    startDate: '2022-08-01',
+    dateLabel: 'August 2022',
+    venue: 'Ara Studio',
+    location: 'Ara Studio',
+    description:
+      'A group exhibition at Ara Studio bringing together painting, photography and fibre art on the bond between people and the world around them.',
+    longDescription:
+      'Nature and Life was the central theme of a group art exhibition held in August 2022 at Ara Studio, curated by Mufu Onifade. It brought together painting, photography and fibre art to reflect on the land that sustains us, the cities that shape us and the memories a nation carries.\n\nFeatured artists: Daniel Oluwagbenga Rufai, Harrison Onyemaechi Ben-Okafor, Kingsley Kunle Omotayo, Damilola Aderonke Oyekunle, Peace Ayomide Ogungbile, David Adeife, Vivian Nnajiofor, Michael Nkemkanma Amadi, Esosa Uwoghiren, Jubril Oladapo Hameed and Hamzat Olamide Keshinro.',
+    artworks: 0,
+    image: '/Assets/events/ara-studio-nature-and-life.jpg',
+    imageFit: 'cover' as const,
+    imageAlt: 'Title card for the Nature and Life group art exhibition at Ara Studio, August 2022',
+    sourceUrl: 'https://arastudio.com.ng/nature-and-life-group-art-exhibition-august-2022/',
+    sourceLabel: 'Ara Studio',
   },
 
   // ---------------------------------------------------------------- 2025 and earlier

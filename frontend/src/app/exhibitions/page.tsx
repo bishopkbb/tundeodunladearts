@@ -262,7 +262,7 @@ export default function ExhibitionsPage() {
                           <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
                           </svg>
-                          <span>{formatDate(exhibition.startDate)}</span>
+                          <span>{exhibition.dateLabel ?? formatDate(exhibition.startDate)}</span>
                         </div>
                         {exhibition.artworks > 0 && (
                         <div className="flex items-center gap-1">
@@ -324,6 +324,7 @@ export default function ExhibitionsPage() {
                     setShowShareMenu(false);
                   }}
                   className="sticky top-2 xs:top-4 right-2 xs:right-4 ml-auto w-10 h-10 xs:w-12 xs:h-12 rounded-full bg-[#D4AF37] hover:bg-[#C17C2E] active:bg-[#8B4513] text-white transition-colors flex items-center justify-center z-10 shadow-lg touch-manipulation"
+                  aria-label="Close"
                 >
                   <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
@@ -370,18 +371,20 @@ export default function ExhibitionsPage() {
                     <div>
                       <p className="text-sm text-[#8B4513] font-semibold mb-2">Exhibition Dates</p>
                       <p className="text-[#3D2817]">
-                        {formatDate(selectedExhibition.startDate)}
-                        {selectedExhibition.endDate && ` - ${formatDate(selectedExhibition.endDate)}`}
+                        {selectedExhibition.dateLabel ?? formatDate(selectedExhibition.startDate)}
+                        {!selectedExhibition.dateLabel && selectedExhibition.endDate && ` - ${formatDate(selectedExhibition.endDate)}`}
                       </p>
                     </div>
                     <div>
                       <p className="text-sm text-[#8B4513] font-semibold mb-2">Location</p>
                       <p className="text-[#3D2817]">{selectedExhibition.location}</p>
                     </div>
-                    <div>
-                      <p className="text-sm text-[#8B4513] font-semibold mb-2">Featured Artworks</p>
-                      <p className="text-[#3D2817]">{selectedExhibition.artworks} pieces</p>
-                    </div>
+                    {selectedExhibition.artworks > 0 && (
+                      <div>
+                        <p className="text-sm text-[#8B4513] font-semibold mb-2">Featured Artworks</p>
+                        <p className="text-[#3D2817]">{selectedExhibition.artworks} pieces</p>
+                      </div>
+                    )}
                     <div>
                       <p className="text-sm text-[#8B4513] font-semibold mb-2">Category</p>
                       <p className="text-[#3D2817]">{selectedExhibition.category}</p>
@@ -396,6 +399,19 @@ export default function ExhibitionsPage() {
                     </p>
                   </div>
 
+                  {selectedExhibition.sourceUrl && (
+                    <p className="mt-6">
+                      <a
+                        href={selectedExhibition.sourceUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-2 font-semibold text-[#8B4513] underline underline-offset-4 hover:text-[#A8651F]"
+                      >
+                        Read more at {selectedExhibition.sourceLabel ?? 'the source'} &rarr;
+                      </a>
+                    </p>
+                  )}
+
                   {selectedExhibition.videoId && (
                     <div className="mt-8">
                       <h3 className="text-2xl font-bold text-[#3D2817] mb-4 font-serif">Watch</h3>
@@ -409,6 +425,7 @@ export default function ExhibitionsPage() {
 
                   {/* CTA Buttons */}
                   <div className="flex flex-col sm:flex-row gap-3 xs:gap-4 mt-6 xs:mt-8 sm:mt-10 relative">
+                    {!selectedExhibition.sourceUrl && (
                     <Link
                       href="/contact"
                       className="w-full sm:w-auto px-6 xs:px-8 py-3 xs:py-4 bg-[#A8651F] hover:bg-[#8B4513] active:bg-[#6B3410] text-white font-bold text-base xs:text-lg rounded-lg transition-all duration-200 shadow-lg touch-manipulation flex items-center justify-center"
@@ -419,6 +436,7 @@ export default function ExhibitionsPage() {
                     >
                       Plan Your Visit
                     </Link>
+                    )}
                     
                     {/* Share Button with Dropdown */}
                     <div className="relative">

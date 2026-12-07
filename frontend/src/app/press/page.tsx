@@ -13,6 +13,16 @@ import PageHero from '@/components/ui/PageHero';
 // Press articles data
 const pressArticles = [
   {
+    id: 9,
+    title: 'In Ibadan, Daniel Rufai’s Jailer tells the story of migrant careworkers',
+    date: 'November 2026',
+    category: 'Exhibition',
+    excerpt: 'Tribune Online reviews the multimedia exhibition Ìtànjẹ, Ìrẹ̀jẹ̀, Títí Ayé (Deception and Perfidy Till Eternity) at the National Museum of Unity, Ibadan, curated by Tunde Odunlade.',
+    image: '/Assets/events/press-itanje-crop.jpg',
+    link: 'https://tribuneonlineng.com/in-ibadan-daniel-rufais-jailer-tells-the-story-of-migrant-careworkers/',
+    featured: true,
+  },
+  {
     id: 1,
     title: 'Global Africa History Month',
     date: 'February 2025',
@@ -276,6 +286,7 @@ export default function PressPage() {
               <button
                 onClick={() => setSelectedArticle(null)}
                 className="sticky top-2 xs:top-4 right-2 xs:right-4 ml-auto w-10 h-10 xs:w-12 xs:h-12 rounded-full bg-[#D4AF37] text-white hover:bg-[#C17C2E] active:bg-[#8B4513] transition-colors flex items-center justify-center z-10 shadow-lg touch-manipulation"
+                aria-label="Close"
               >
                 <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
